@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岩月 正見｜法政大学 システムデザイン学科</title>
+<meta name="description" content="1枚の写真から3Dシーンを組み立てる研究と、そのWebアプリ（OSS）を開発しています。">
+<link rel="canonical" href="https://iwatsuki-masami.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iwatsuki-masami.github.io/">
+<meta property="og:title" content="岩月 正見｜法政大学 システムデザイン学科">
+<meta property="og:description" content="1枚の写真から3Dシーンを組み立てる研究と、そのWebアプリ（OSS）を開発しています。">
+<meta property="og:image" content="https://iwatsuki-masami.github.io/images/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@miwatsuki2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f5f2ea;
+  --paper-2: #ece7db;
+  --ink: #1d1c1a;
+  --ink-2: #57534b;
+  --rule: #d6cfbf;
+  --accent: #2f8f4e;        /* アプリの「写っていた部分」の緑の枠 */
+  --accent-ink: #1f6b38;
+  --accent-soft: #dcebdc;
+  --shadow: 0 1px 0 rgba(0,0,0,.04), 0 12px 32px -18px rgba(40,32,16,.35);
+
+  --font-head: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+
+  --text-base: clamp(1rem, .95rem + .25vw, 1.0625rem);
+  --text-hero: clamp(2.6rem, 1.6rem + 4.4vw, 4.6rem);
+  --text-h2: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+  --space-section: clamp(4rem, 3rem + 4vw, 7rem);
+  --gutter: clamp(16px, 4vw, 40px);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161614; --paper-2: #1f1e1b; --ink: #ece8de; --ink-2: #a9a397;
+    --rule: #34322d; --accent: #5cc27c; --accent-ink: #7fd69a; --accent-soft: #1d3324;
+    --shadow: 0 12px 32px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #161614; --paper-2: #1f1e1b; --ink: #ece8de; --ink-2: #a9a397;
+  --rule: #34322d; --accent: #5cc27c; --accent-ink: #7fd69a; --accent-soft: #1d3324;
+  --shadow: 0 12px 32px -18px rgba(0,0,0,.8);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.85;
+  font-feature-settings: "palt" 0;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--accent-ink); }
+a:focus-visible, .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { width: min(1080px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+
+.label {
+  font-size: .78rem; font-weight: 700; letter-spacing: .18em;
+  color: var(--accent-ink); text-transform: uppercase;
+}
+
+/* ── 名前と一言 ── */
+.hero { padding: clamp(3rem, 2rem + 6vw, 7rem) 0 var(--space-section); border-bottom: 1px solid var(--rule); }
+.hero-grid { display: grid; grid-template-columns: 1fr auto; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+.hero h1 {
+  font-family: var(--font-head); font-weight: 800; font-size: var(--text-hero);
+  line-height: 1.1; letter-spacing: .04em; margin: .6rem 0 .2rem;
+}
+.hero .roman { font-size: clamp(.95rem, .9rem + .3vw, 1.15rem); color: var(--ink-2); letter-spacing: .12em; margin: 0 0 1.6rem; }
+.hero .affil { margin: 0; font-weight: 500; }
+.hero .lead {
+  margin: 1.4rem 0 0; max-width: 34em; font-size: clamp(1.05rem, 1rem + .4vw, 1.25rem); line-height: 1.8;
+}
+.hero .tags { margin: 1rem 0 0; color: var(--ink-2); font-size: .92rem; letter-spacing: .06em; }
+.portrait {
+  width: clamp(120px, 18vw, 200px); aspect-ratio: 1; border-radius: 50%;
+  object-fit: cover; box-shadow: var(--shadow);
+  outline: 2px solid var(--accent); outline-offset: 6px;
+}
+
+/* ── 区切り共通 ── */
+section.block { padding: var(--space-section) 0; border-bottom: 1px solid var(--rule); }
+.block-head { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem 2rem; margin-bottom: 2.4rem; align-items: baseline; }
+.block-head h2 { font-family: var(--font-head); font-weight: 800; font-size: var(--text-h2); line-height: 1.3; margin: 0; letter-spacing: .03em; }
+
+/* ── 研究 ── */
+.figure {
+  display: grid; grid-template-columns: 1.83fr auto 1.19fr; gap: clamp(.6rem, 1.5vw, 1.2rem);
+  align-items: center; margin: 0 0 2.6rem;
+}
+.figure .pane { margin: 0; }
+.figure .media {
+  border-radius: 6px; overflow: hidden; background: var(--paper-2); box-shadow: var(--shadow);
+}
+.figure .media.kept { outline: 2px solid var(--accent); outline-offset: -2px; }
+.figure figcaption { font-size: .82rem; color: var(--ink-2); margin-top: .55rem; letter-spacing: .04em; }
+.figure .arrow { color: var(--accent); font-size: 1.6rem; line-height: 1; user-select: none; }
+
+.work-body { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem 2rem; }
+.work-title { font-family: var(--font-head); font-size: clamp(1.25rem, 1.1rem + .6vw, 1.6rem); font-weight: 800; margin: 0 0 .2rem; line-height: 1.45; }
+.work-sub { margin: 0 0 1.2rem; color: var(--ink-2); font-size: .92rem; letter-spacing: .04em; }
+.points { list-style: none; padding: 0; margin: 0 0 1.6rem; counter-reset: p; }
+.points li { position: relative; padding: .85rem 0 .85rem 2.6rem; border-top: 1px solid var(--rule); counter-increment: p; }
+.points li:last-child { border-bottom: 1px solid var(--rule); }
+.points li::before {
+  content: counter(p, decimal-leading-zero); position: absolute; left: 0; top: .9rem;
+  font-family: var(--font-head); font-weight: 800; color: var(--accent); font-size: 1.05rem;
+}
+.points strong { font-weight: 700; }
+.note { color: var(--ink-2); font-size: .92rem; margin: 1.2rem 0 0; }
+
+.actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+.pill {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .65rem 1.15rem; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: .95rem;
+  border: 1.5px solid var(--ink); transition: transform .3s var(--ease), background-color .2s, color .2s;
+}
+.pill.primary { background: var(--ink); color: var(--paper); }
+.pill:hover { transform: translateY(-2px); }
+.pill.primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+.pill:not(.primary):hover { color: var(--accent-ink); border-color: var(--accent-ink); }
+.pill:active { transform: translateY(0); }
+.pill span[aria-hidden] { transition: transform .3s var(--ease); }
+.pill:hover span[aria-hidden] { transform: translateX(3px); }
+
+/* ── 発信 ── */
+.channels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+.channel {
+  display: block; padding: 1.4rem 1.2rem 1.6rem 0; text-decoration: none;
+  border-bottom: 1px solid var(--rule); transition: background-color .25s;
+}
+.channel + .channel { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
+.channel .name { font-family: var(--font-head); font-weight: 800; font-size: 1.35rem; display: flex; justify-content: space-between; align-items: baseline; }
+.channel .name span[aria-hidden] { color: var(--accent); font-size: 1rem; transition: transform .3s var(--ease); }
+.channel:hover { background: var(--accent-soft); color: inherit; }
+.channel:hover .name span[aria-hidden] { transform: translate(3px, -3px); }
+.channel .handle { display: block; font-size: .8rem; color: var(--ink-2); letter-spacing: .04em; margin: .1rem 0 .8rem; }
+.channel .what { display: block; font-size: .95rem; line-height: 1.7; }
+
+/* ── 発表・論文 ── */
+.pubs { list-style: none; padding: 0; margin: 0; }
+.pubs li { display: grid; grid-template-columns: 9rem 1fr; gap: .4rem 2rem; padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+.pubs li:last-child { border-bottom: 1px solid var(--rule); }
+.pubs .year { font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; }
+.pubs .ptitle { font-weight: 700; }
+
+/* ── English ── */
+.en { font-size: .97rem; line-height: 1.75; max-width: 40em; }
+.en h2 { font-family: var(--font-head); font-weight: 800; font-size: var(--text-h2); margin: .4rem 0 1rem; }
+.en p { margin: 0 0 .8rem; }
+
+footer { padding: 2.4rem 0 3rem; color: var(--ink-2); font-size: .82rem; }
+
+/* ── 動き ── */
+@media (prefers-reduced-motion: no-preference) {
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .9s var(--ease) forwards; }
+  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; } .rise.d3 { animation-delay: .24s; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── 狭い画面 ── */
+@media (max-width: 820px) {
+  .channels { grid-template-columns: 1fr 1fr; }
+  .channel:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 680px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .portrait { order: -1; }
+  .block-head, .work-body, .pubs li { grid-template-columns: 1fr; }
+  .work-body > .label { display: none; }
+  .figure { grid-template-columns: 1fr; }
+  .figure .arrow { transform: rotate(90deg); justify-self: center; }
+  .channels { grid-template-columns: 1fr; }
+  .channel, .channel + .channel { padding: 1.2rem 0 1.3rem; border-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="label rise">Researcher / Developer</div>
+      <h1 class="rise d1">岩月 正見</h1>
+      <p class="roman rise d1">Masami Iwatsuki</p>
+      <p class="affil rise d2">法政大学 デザイン工学部 システムデザイン学科 教授</p>
+      <p class="lead rise d2">1枚の写真から3Dシーンを組み立てる研究と、そのWebアプリ（オープンソース）を開発しています。</p>
+      <p class="tags rise d3">CG ・ 生成AI ・ Three.js</p>
+    </div>
+    <img class="portrait rise d1" src="images/profile.webp" width="480" height="480" alt="岩月 正見の写真" fetchpriority="high">
+  </div>
+</header>
+
+<main>
+  <section class="block" aria-labelledby="research-heading">
+    <div class="wrap">
+      <div class="block-head">
+        <div class="label">Research</div>
+        <h2 id="research-heading">研究</h2>
+      </div>
+
+      <div class="figure">
+        <figure class="pane">
+          <div class="media kept"><img src="images/cafe-couple.webp" width="1200" height="655" alt="入力の写真：カフェの丸いテーブルで笑い合う2人" loading="lazy"></div>
+          <figcaption>入力：1枚の写真（生成AIで作ったサンプル）</figcaption>
+        </figure>
+        <div class="arrow" aria-hidden="true">→</div>
+        <figure class="pane">
+          <div class="media">
+            <video src="images/scene-rotate-cafe.mp4" poster="images/scene-rotate-poster.webp" width="1108" height="928"
+              autoplay muted loop playsinline preload="metadata" aria-label="写真から組み立てた3Dシーンを回したところ"></video>
+          </div>
+          <figcaption>出力：組み立てた3Dシーン（AI が配置を直した後）</figcaption>
+        </figure>
+      </div>
+
+      <div class="work-body">
+        <div class="label">OSS · MIT</div>
+        <div>
+          <h3 class="work-title">1枚の写真から3Dシーンを組み立てる</h3>
+          <p class="work-sub">one-image-to-3d-scene</p>
+          <p>写真に写った物体を一つずつ生成AIで補完して3Dモデルにし、奥行きに合わせて配置するWebアプリです。</p>
+          <ol class="points">
+            <li><strong>一部しか写っていない物体も、正しい大きさで置けます。</strong>生成AIが隠れた部分を描き足す間も、写っていた部分の位置を保つからです。</li>
+            <li><strong>描画して見比べ、向きを合わせます。</strong>3Dモデルを回しながら描画して写真と比べ、写真と同じ向きにします。</li>
+            <li><strong>写真の意味を理解してから、配置を直します。</strong>画像を読める AI（Arrange）が、現実の大きさや、何が何の上に載るか、誰が何に向かって座るかを解析してから直します。</li>
+            <li><strong>ブラウザで動きます。</strong>OpenAI か Gemini の APIキーが必要です。</li>
+          </ol>
+          <div class="actions">
+            <a class="pill primary" href="https://github.com/IWATSUKI-Masami/one-image-to-3d-scene">コードを見る（GitHub）<span aria-hidden="true">→</span></a>
+            <a class="pill" href="https://qiita.com/miwatsuki2026/items/08ce2be1fc32118401ae">解説記事を読む（Qiita）<span aria-hidden="true">→</span></a>
+          </div>
+          <p class="note">今後、学会で続報を発表する予定です。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="channels-heading">
+    <div class="wrap">
+      <div class="block-head">
+        <div class="label">Writing</div>
+        <h2 id="channels-heading">発信</h2>
+      </div>
+      <nav class="channels" aria-label="発信している場所">
+        <a class="channel" href="https://x.com/miwatsuki2026">
+          <span class="name">X <span aria-hidden="true">↗</span></span>
+          <span class="handle">@miwatsuki2026</span>
+          <span class="what">研究・講義のお知らせ、記事の紹介</span>
+        </a>
+        <a class="channel" href="https://qiita.com/miwatsuki2026">
+          <span class="name">Qiita <span aria-hidden="true">↗</span></span>
+          <span class="handle">qiita.com/miwatsuki2026</span>
+          <span class="what">技術記事（実装と仕組み）</span>
+        </a>
+        <a class="channel" href="https://zenn.dev/miwatsuki2026">
+          <span class="name">Zenn <span aria-hidden="true">↗</span></span>
+          <span class="handle">zenn.dev/miwatsuki2026</span>
+          <span class="what">技術記事・本</span>
+        </a>
+        <a class="channel" href="https://note.com/miwatsuki2026">
+          <span class="name">note <span aria-hidden="true">↗</span></span>
+          <span class="handle">note.com/miwatsuki2026</span>
+          <span class="what">講義ノート・読み物</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="pubs-heading">
+    <div class="wrap">
+      <div class="block-head">
+        <div class="label">Publications</div>
+        <h2 id="pubs-heading">発表・論文</h2>
+      </div>
+      <ul class="pubs">
+        <li>
+          <span class="year">2026</span>
+          <span>岩月 正見, 渡邊 瑞輝, 「<span class="ptitle">単眼画像からの深度ベース高精度3Dシーン復元 ―生成AIによるオブジェクトベースアプローチ―</span>」, 信学技報, KBSE2025-61, pp.73–78, 2026年3月.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-label="English">
+    <div class="wrap">
+      <div class="en" lang="en">
+        <div class="label">English</div>
+        <h2>About</h2>
+        <p>Professor, Department of Systems Design, Hosei University.</p>
+        <p>I build <a href="https://github.com/IWATSUKI-Masami/one-image-to-3d-scene">one-image-to-3d-scene</a>, an open-source web app that reconstructs a 3D scene from a single photo. Each object is completed with generative AI, turned into a 3D model, and placed by monocular depth; a vision-language model can then analyze the photo and rearrange the scene.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Masami Iwatsuki</div>
+</footer>
+
+</body>
+</html>
