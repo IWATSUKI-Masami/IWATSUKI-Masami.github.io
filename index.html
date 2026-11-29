@@ -123,6 +123,10 @@ section.block { padding: var(--space-section) 0; border-bottom: 1px solid var(--
 }
 .points strong { font-weight: 700; }
 .note { color: var(--ink-2); font-size: .92rem; margin: 1.2rem 0 0; }
+.work-next { margin-top: clamp(3rem, 2rem + 3vw, 4.5rem); padding-top: clamp(2.4rem, 2rem + 2vw, 3.5rem); border-top: 1px solid var(--rule); }
+.work-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.2rem, 3vw, 2.4rem); align-items: center; }
+.thumb { display: block; border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); transition: transform .4s var(--ease); }
+.thumb:hover { transform: translateY(-3px); }
 
 .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
 .pill {
@@ -178,6 +182,7 @@ footer { padding: 2.4rem 0 3rem; color: var(--ink-2); font-size: .82rem; }
   .portrait { order: -1; }
   .block-head, .work-body { grid-template-columns: 1fr; }
   .work-body > .label { display: none; }
+  .work-split { grid-template-columns: 1fr; }
   .figure { grid-template-columns: 1fr; }
   .figure .arrow { transform: rotate(90deg); justify-self: center; }
   .channels { grid-template-columns: 1fr; }
@@ -241,6 +246,24 @@ footer { padding: 2.4rem 0 3rem; color: var(--ink-2); font-size: .82rem; }
             <a class="pill" href="https://qiita.com/miwatsuki2026/items/08ce2be1fc32118401ae">解説記事を読む（Qiita）<span aria-hidden="true">→</span></a>
           </div>
           <p class="note">今後、学会で続報を発表する予定です。</p>
+        </div>
+      </div>
+
+      <div class="work-body work-next">
+        <div class="label">Notes · Web</div>
+        <div class="work-split">
+          <div>
+            <h3 class="work-title">高校数学で読み解く 数式・法則・アルゴリズム</h3>
+            <p class="work-sub">equations-explained ・ 日本語／English</p>
+            <p>オイラーの公式、E = mc²、シュレーディンガー方程式、RSA暗号、ショアのアルゴリズムなど11のトピックを、高校数学から一歩ずつ導き、スライダーやグラフを動かして確かめる教材集です。ブラウザだけで読めます。</p>
+            <div class="actions">
+              <a class="pill primary" href="https://iwatsuki-masami.github.io/equations-explained/">教材を開く<span aria-hidden="true">→</span></a>
+              <a class="pill" href="https://iwatsuki-masami.github.io/equations-explained/en/index.html" lang="en">English<span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <a class="media thumb" href="https://iwatsuki-masami.github.io/equations-explained/" tabindex="-1" aria-hidden="true">
+            <img src="images/equations-explained.webp" width="1200" height="630" alt="" loading="lazy">
+          </a>
         </div>
       </div>
     </div>
