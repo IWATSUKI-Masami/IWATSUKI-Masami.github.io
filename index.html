@@ -142,13 +142,21 @@ section.block { padding: var(--space-section) 0; border-bottom: 1px solid var(--
 .pill span[aria-hidden] { transition: transform .3s var(--ease); }
 .pill:hover span[aria-hidden] { transform: translateX(3px); }
 
+.awards { list-style: none; padding: 0; margin: 0 0 1.6rem; }
+.awards li { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: .2rem 1.6rem; padding: .85rem 0; border-top: 1px solid var(--rule); }
+.awards li:last-child { border-bottom: 1px solid var(--rule); }
+.awards .work { font-family: var(--font-head); font-weight: 800; line-height: 1.5; }
+.awards .prize { font-size: .95rem; line-height: 1.7; }
+.awards .prize span { display: block; }
+
 /* ── 発信 ── */
-.channels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
+.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--ink); }
 .channel {
   display: block; padding: 1.4rem 1.2rem 1.6rem 0; text-decoration: none;
   border-bottom: 1px solid var(--rule); transition: background-color .25s;
 }
 .channel + .channel { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
+.channel:nth-child(3n+1) { padding-left: 0; border-left: 0; }
 .channel .name { font-family: var(--font-head); font-weight: 800; font-size: 1.35rem; display: flex; justify-content: space-between; align-items: baseline; }
 .channel .name span[aria-hidden] { color: var(--accent); font-size: 1rem; transition: transform .3s var(--ease); }
 .channel:hover { background: var(--accent-soft); color: inherit; }
@@ -175,6 +183,7 @@ footer { padding: 2.4rem 0 3rem; color: var(--ink-2); font-size: .82rem; }
 /* ── 狭い画面 ── */
 @media (max-width: 960px) {
   .channels { grid-template-columns: 1fr 1fr; }
+  .channel:nth-child(3n+1) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
   .channel:nth-child(2n+1) { padding-left: 0; border-left: 0; }
 }
 @media (max-width: 680px) {
@@ -186,7 +195,8 @@ footer { padding: 2.4rem 0 3rem; color: var(--ink-2); font-size: .82rem; }
   .figure { grid-template-columns: 1fr; }
   .figure .arrow { transform: rotate(90deg); justify-self: center; }
   .channels { grid-template-columns: 1fr; }
-  .channel, .channel + .channel { padding: 1.2rem 0 1.3rem; border-left: 0; }
+  .channel, .channel + .channel, .channel:nth-child(3n+1) { padding: 1.2rem 0 1.3rem; border-left: 0; }
+  .awards li { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -266,6 +276,26 @@ footer { padding: 2.4rem 0 3rem; color: var(--ink-2); font-size: .82rem; }
           </a>
         </div>
       </div>
+
+      <div class="work-body work-next">
+        <div class="label">AR · Demos</div>
+        <div>
+          <h3 class="work-title">AR アプリの研究・制作</h3>
+          <p class="work-sub">SMDLab（スマートマシンデザイン研究室）・岩月ゼミ</p>
+          <p>紙の箱や絵本にスマートフォンをかざして遊ぶ AR ゲーム、AR で演奏や設計を手助けするシステム、AI と会話する AR キャラクターなどを、学生の卒業研究・修士研究とともに作ってきました。2011年からの作品のデモ映像を YouTube で公開しています。</p>
+          <ul class="awards" aria-label="AR アプリの受賞歴">
+            <li><span class="work">TekkyuAR</span><span class="prize"><span>モバイルアプリコンテスト2013 優秀賞</span><span>Docomo Developer Application Contest 2nd 最優秀賞</span><span>Android Application Awards 2014 ルック＆フィール賞</span></span></li>
+            <li><span class="work">Trap Hole Drawing Game</span><span class="prize">第2回察知人間コンテスト 特別賞（2013）</span></li>
+            <li><span class="work">ARTetriCAN</span><span class="prize">Mashup10 セイコーエプソン賞（2014）</span></li>
+            <li><span class="work">パッケージ・トイ（キョロちゃんの遊べるAR）</span><span class="prize">森永アクセラレーター2015 ビジネスプランコンテスト アライアンス賞</span></li>
+            <li><span class="work">AR教材・書籍</span><span class="prize">学研アクセラレーター2016 ビジネスプランコンテスト アライアンス賞</span></li>
+            <li><span class="work">ジェイミーに聞け／パイレーツが聞く</span><span class="prize">少年ジャンプアプリ開発コンテスト2019 奨励賞</span></li>
+          </ul>
+          <div class="actions">
+            <a class="pill primary" href="https://www.youtube.com/@miwatsuki2026">デモ映像を見る（YouTube）<span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -295,6 +325,11 @@ footer { padding: 2.4rem 0 3rem; color: var(--ink-2); font-size: .82rem; }
           <span class="name">note <span aria-hidden="true">↗</span></span>
           <span class="handle">note.com/miwatsuki2026</span>
           <span class="what">講義ノート・読み物</span>
+        </a>
+        <a class="channel" href="https://www.youtube.com/@miwatsuki2026">
+          <span class="name">YouTube <span aria-hidden="true">↗</span></span>
+          <span class="handle">youtube.com/@miwatsuki2026</span>
+          <span class="what">研究室のデモ映像（SMDLab）</span>
         </a>
         <a class="channel" href="https://researchmap.jp/read0147299">
           <span class="name">researchmap <span aria-hidden="true">↗</span></span>
